@@ -50,7 +50,7 @@ data class UpdateInfo(
 
 object UpdateChecker {
 
-    private const val REPO = "doesthings/FreeFCC"
+    private const val REPO = "cengizyaprakci/cengizfccekranl-"
     private const val API_URL = "https://api.github.com/repos/$REPO/releases/latest"
 
     /**

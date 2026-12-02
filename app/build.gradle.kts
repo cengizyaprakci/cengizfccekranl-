@@ -11,7 +11,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.freefcc.app"
+        applicationId = "com.ihafcc.app"
         minSdk = 29
         targetSdk = 35
         versionCode = 22

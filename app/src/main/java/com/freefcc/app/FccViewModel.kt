@@ -145,8 +145,10 @@ class FccViewModel(private val app: Application) : AndroidViewModel(app) {
         update { copy(controllerModel = model, status = "disconnected", autoFcc = autoEnabled, isKeepaliveRunning = keepaliveRunning) }
 
         if (autoEnabled) {
-            log("Auto-FCC enabled — connecting and applying...")
+            log("Otomatik FCC aktif — bağlanılıyor ve uygulanıyor...")
             autoConnectAndApply()
+        } else {
+            connect()
         }
 
         checkForUpdates()
@@ -357,7 +359,8 @@ class FccViewModel(private val app: Application) : AndroidViewModel(app) {
                             isConnected = true
                         )
                     }
-                    log("FCC mode enabled — ${profile.frames.size} frames sent")
+                    log("FCC modu aktif — ${profile.frames.size} paket gönderildi")
+                    startKeepalive()
                 } else {
                     update {
                         copy(

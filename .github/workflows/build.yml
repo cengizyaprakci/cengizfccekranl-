@@ -27,17 +27,17 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Assemble release
-        run: ./gradlew assembleRelease --no-daemon
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
 
-      - name: Upload unsigned APK
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: release-unsigned-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: ihafcc-apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
   signed-release:
